@@ -1,0 +1,231 @@
+TP DEEP LEARNING
+Classification de chiffres manuscrits avec MNIST
+
+Installation des bibliothèques nécessaires
+Pour réaliser ce TP, vous devez vous assurer que votre environnement Python dispose des bibliothèques suivantes :
+NumPy : pour la manipulation des tableaux et calculs numériques (pip install numpy)
+Pandas : pour la manipulation et l’analyse des données (pip install pandas)
+Matplotlib : pour la visualisation des images et graphiques (pip install matplotlib)
+TensorFlow / Keras : pour construire et entraîner les réseaux de neurones (pip install tensorflow)
+scikit-learn : pour la validation croisée et la recherche d’hyperparamètres (pip install scikit-learn)
+scikeras : pour utiliser Keras avec les outils de scikit-learn (pip install scikeras)
+
+
+
+🎯 Objectifs pédagogiques
+À l’issue de ce TP, l’étudiant sera capable de :
+Comprendre la structure d’un jeu de données d’images (MNIST)
+Visualiser et prétraiter des données pour le deep learning
+Implémenter un réseau de neurones artificiels avec Keras
+Comprendre l’apprentissage par descente de gradient
+Comparer différents modèles :
+oPerceptron multiclasses
+oRéseau de neurones multicouches
+Évaluer les performances d’un modèle
+Optimiser les hyperparamètres
+Sauvegarder et recharger un modèle entraîné
+
+ Contexte du TP
+La reconnaissance de chiffres manuscrits est un problème classique en vision par ordinateur et en deep learning.
+Nous utiliserons la base de données MNIST, composée de chiffres manuscrits (0 à 9) en niveaux de gris, de taille 28×28 pixels.
+
+📂 Description du jeu de données MNIST
+60 000 images pour l’entraînement
+10 000 images pour le test
+Images de taille 28 × 28
+10 classes (chiffres de 0 à 9)
+
+ Partie 1 – Chargement et exploration des données
+Travail demandé :
+1.Charger la base MNIST depuis Keras
+2.Identifier :
+oLe nombre d’images d’entraînement et de test
+oLa taille d’une image
+oLe nombre de classes
+3.Afficher les premières étiquettes (y_train)
+4.Visualiser :
+oUne image
+oUne grille de plusieurs images en niveaux de gris
+🎯 Objectif : comprendre la structure des données images.
+
+
+
+ Partie 2 – Prétraitement des données
+Travail demandé :
+1.Transformer chaque image 28×28 en un vecteur de taille 784
+2.Convertir les données en float32
+3.Normaliser les pixels entre 0 et 1
+4.Vérifier les nouvelles dimensions des données
+🎯 Objectif : rendre les données exploitables par un réseau de neurones.
+
+
+ Partie 3 – Encodage des labels
+Travail demandé :
+1.Transformer les labels en one-hot encoding
+2.Vérifier la dimension des matrices de labels
+🎯 Objectif : adapter les sorties au problème de classification multi-classes.
+
+🧪 Partie 4 – Perceptron multiclasses (réseau simple)
+Travail demandé :
+1.Créer un modèle Sequential
+2.Ajouter :
+oUne couche dense de 10 neurones
+oUne activation Softmax
+3.Compiler le modèle avec :
+oFonction de coût : categorical_crossentropy
+oOptimiseur : SGD
+4.Entraîner le modèle
+5.Évaluer les performances sur les données de test
+🎯 Objectif : comprendre le fonctionnement d’un perceptron multiclasses.
+
+ Partie 5 – Analyse de l’apprentissage
+Travail demandé :
+1.Observer l’évolution :
+ode la fonction de coût
+ode l’accuracy
+2.Expliquer :
+ole rôle du batch size
+ole rôle des epochs
+ola descente de gradient stochastique
+🎯 Objectif : interpréter le processus d’apprentissage.
+
+ Partie 6 – Validation et visualisation
+Travail demandé :
+1.Entraîner le modèle avec validation
+2.Tracer :
+oAccuracy entraînement vs validation
+oLoss entraînement vs validation
+3.Commenter les résultats (sur-apprentissage, sous-apprentissage)
+🎯 Objectif : analyser la généralisation du modèle.
+
+ Partie 7 – Optimisation des hyperparamètres (Grid Search)
+Travail demandé :
+1.Utiliser GridSearchCV avec SciKeras
+2.Tester différentes valeurs du nombre d’epochs
+3.Identifier les paramètres optimaux
+4.Interpréter les résultats
+🎯 Objectif : comprendre l’impact des hyperparamètres.
+
+ Partie 8 – Sauvegarde et chargement du modèle
+Travail demandé :
+1.Sauvegarder le modèle entraîné
+2.Recharger le modèle sauvegardé
+3.Relancer un entraînement
+4.Vérifier que les performances sont cohérentes
+
+ Partie 9 – Réseau de neurones multicouches (MLP)
+Travail demandé :
+1.Construire un réseau avec :
+oUne couche cachée (100 neurones, ReLU)
+oUne couche de sortie Softmax
+2.Entraîner le modèle
+3.Comparer les performances avec le perceptron simple
+4.Comment déterminer si la taille de la couche cachée (ici 100 neurones) est optimale pour ce problème ?
+Propose une démarche expérimentale pour :
+Tester différentes tailles de la couche cachée.
+Évaluer la performance du modèle.
+Déterminer la meilleure architecture sans sur-apprentissage ni sous-apprentissage.
+Explique également quels indicateurs (loss, accuracy, courbes d’apprentissage, temps d’entraînement, complexité du modèle) tu utiliserais pour justifier ton choix.
+
+
+ Partie 10 – Réseau à deux couches cachées
+Travail demandé :
+1.Construire un réseau avec :
+oDeux couches cachées (300 neurones chacune)
+2.Entraîner le modèle
+3.Évaluer les performances
+4.Comparer :
+oProfondeur du réseau
+oPrécision
+oTemps d’entraînement
+
+Question  supplémentaire 1 – Impact des hyperparamètres
+Q : Pour le réseau à 1 couche cachée de 100 neurones :
+Testez différents taux d’apprentissage (learning rate) et différentes tailles de batch.
+Observez l’évolution de la loss et de l’accuracy.
+Analysez et expliquez l’effet de ces hyperparamètres sur :
+ola vitesse d’apprentissage,
+ola stabilité de la convergence,
+ola performance finale sur le jeu de test.
+
+Question supplémentaire2 – Techniques pour améliorer la performance
+Q : Même avec 1 couche cachée de 100 neurones, on peut améliorer la performance du modèle.
+Proposez au moins 2 méthodes (régularisation, augmentation de données, dropout, etc.) et expliquez comment elles pourraient réduire le sur-apprentissage ou améliorer la généralisation.
+Implémentez une de ces méthodes sur votre réseau et comparez les résultats avec le modèle initial.
+
+
+Exercice2 : Prédiction de la gamme de prix des téléphones mobiles
+ Objectif
+L’objectif de ce projet est de prédire la gamme de prix d’un téléphone mobile (price_range) à partir de ses caractéristiques techniques (batterie, RAM, écran, connectivité, processeur, etc.).
+La variable cible price_range est une variable catégorielle ordinale représentant différentes gammes de prix :
+0 : téléphone à bas prix
+1 : téléphone à prix moyen
+2 : téléphone à prix élevé
+3 : téléphone à très haut prix
+
+Données disponibles
+Base_de donne : Train et test
+Chaque téléphone est décrit par des variables techniques telles que :
+Performance : clock_speed, n_cores, ram
+Énergie : battery_power, talk_time
+Affichage : px_height, px_width, sc_h, sc_w
+Connectivité : wifi, bluetooth (blue), three_g, four_g, dual_sim
+Multimédia : fc (caméra frontale), pc (caméra principale)
+Design : mobile_wt, m_dep
+Stockage : int_memory
+
+Méthodes envisageables
+Régression logistique multiclasse
+K-Nearest Neighbors (KNN)
+Arbre de décision
+Random Forest
+Gradient Boosting (XGBoost, LightGBM)
+Réseau de neurones (MLP)
+
+Évaluation du modèle
+Les performances pourront être évaluées à l’aide de :
+Accuracy
+Matrice de confusion
+Precision, Recall, F1-score
+Courbe ROC (One-vs-Rest)
+
+Résultat attendu
+
+Un modèle capable de classer correctement un téléphone dans sa gamme de prix, et une interprétation des caractéristiques les plus influentes dans la détermination du prix.
+
+
+
+
+
+
+
+
+
+
+
+Exercice3 : Prédiction du rendement du riz (Paddy yield)
+Objectif
+L’objectif de ce TP est de prédire le rendement de riz (en kg) à partir des caractéristiques du champ, de la variété cultivée, des intrants appliqués et des conditions météorologiques. Ce TP permet de mettre en pratique :
+Le prétraitement des données tabulaires pour le deep learning
+La construction et l’entraînement d’un réseau de neurones dense (MLP)
+L’évaluation des performances d’un modèle de régression
+
+ Base de données
+Nom de la base : rice_yield_data.csv
+Variables :
+Caractéristiques du champ :
+oAgriblock, Variety, Soil Types, Seedrate, LP_Mainfield, Nursery, Nursery area, LP_nurseryarea
+Intrants agricoles :
+oDAP_20days, Urea_40Days, Potash_50Days, Micronutrients_70Days, Pest_60Day
+Conditions météorologiques :
+oPluie : 30DRain, 30DAI, 51_70DRain, 51_70DAI, 71_105DRain, 71_105DAI
+oTempérature : Min temp_D1_D30, Max temp_D1_D30, Min temp_D31_D60, Max temp_D31_D60, …
+oVent : Inst Wind Speed_D1_D30, Inst Wind Speed_D31_D60, …, Wind Direction_D1_D30, …
+oHumidité : Relative Humidity_D1_D30, Relative Humidity_D31_D60, …
+Autres variables : Trash (en bundles)
+Variable cible (target) :
+oPaddy yield (en kg)
+
+
+
+
